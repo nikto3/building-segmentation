@@ -1,0 +1,13 @@
+torch>=2.1
+torchvision>=0.16
+transformers==4.38.0
+segmentation-models-pytorch==0.5.0
+albumentations==2.0.8
+numpy==2.2.6
+pandas==3.0.6
+Pillow==12.3.0
+PyYAML==6.0.3
+matplotlib==3.11.2
+tqdm==4.70.1
+einops==0.8.2
+scikit-image==0.26.0

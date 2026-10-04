@@ -1,0 +1,53 @@
+# Data — never commit datasets or images
+data/
+*.tif
+*.tiff
+*.png
+*.jpg
+*.jpeg
+
+# ...but DO commit the figures shown in the README
+!assets/
+!assets/*.png
+
+# Run outputs (checkpoints, logs, metrics, predictions, training curves)
+outputs/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+wandb/
+runs/
+*.log
+
+# SLURM job output
+slurm-*.out
+
+# Virtual environment
+venv/
+.venv/
+env/

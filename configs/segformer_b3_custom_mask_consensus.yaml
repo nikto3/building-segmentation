@@ -1,0 +1,31 @@
+model:
+  encoder: nvidia/mit-b3          # SegFormer B3 encoder, ImageNet-1K pretrained (HF id or local folder)
+  encoder_channels: [64, 128, 320, 512]
+  decoder: mlp  # mlp | pixelshuffle
+  decoder_channels: 768           # SegFormer default (the SegFVG paper used 256)
+  decoder_dropout: 0.1
+  num_classes: 1                  # binary segmentation (building vs background)
+  init_weights: outputs/segformer_b3_segfvg/checkpoints/best.pth  # start from the SegFVG-trained model
+
+data:
+  dir: data/uzn
+  images: images
+  masks: masks_mask_consensus
+  train_split: train_mask_consensus.txt
+  val_split: val_mask_consensus.txt
+  test_split: test.txt
+  img_size: 256                   
+  pad_divisor: 32                 # eval: pad 2000 -> 2016, centre-crop back to 2000
+  num_workers: 4
+
+training:
+  batch_size: 32
+  lr: 1.0e-4 
+  epochs: 25
+  optimizer: adam                 # adam | adamw 
+  select_best_by: val_loss        # val_loss | val_iou
+  seed: 42
+  threshold: 0.5
+
+evaluating:
+  center_crop: 2000               # original tile size
