@@ -51,3 +51,6 @@ slurm-*.out
 venv/
 .venv/
 env/
+
+# Splits
+splits/
