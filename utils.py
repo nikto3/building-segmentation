@@ -13,7 +13,7 @@ from skimage.measure import label
 
 def load_config(path: str) -> dict:
     with open(path) as f:
-        return yaml.safe_load(f)
+        return yaml.safe_load(os.path.expandvars(f.read()))
 
 
 def default_output_dir(config_path: str) -> str:

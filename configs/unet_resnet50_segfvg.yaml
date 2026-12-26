@@ -1,0 +1,29 @@
+model:
+  encoder: resnet50         
+  arch: unet
+  decoder: unet  
+  num_classes: 1                  # binary segmentation (building vs background)
+  init_weights: $FAST/$USER/imagenet_models/unet_imagenet.pt # ImageNet-pretrained encoder only; set a .pth/.pt path to start from a trained model
+
+data:
+  dir: $FAST/$USER/Segformer/SegFVG
+  images: images
+  masks: masks_v1
+  train_split: train_tif.txt
+  val_split: val_tif.txt
+  test_split: test_tif.txt
+  img_size: 256                  
+  pad_divisor: 32                 # eval: pad 2000 -> 2016, centre-crop back to 2000
+  num_workers: 4
+
+training:
+  batch_size: 32
+  lr: 1.0e-4  
+  epochs: 25
+  optimizer: adam                 # adam | adamw 
+  select_best_by: val_loss        # val_loss | val_iou
+  seed: 42
+  threshold: 0.5
+
+evaluating:
+  center_crop: 2000               # original tile size

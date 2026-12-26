@@ -13,6 +13,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from einops import rearrange
 from transformers import SegformerModel
+import segmentation_models_pytorch as smp
 
 
 class SegFormerDecoder(nn.Module):
@@ -114,11 +115,27 @@ class SegFormerSegmentation(nn.Module):
 def build_model(cfg: dict) -> nn.Module:
     """Create a model from a config dict."""
     m = cfg["model"]
-    return SegFormerSegmentation(
-        encoder=m["encoder"],
-        encoder_channels=m["encoder_channels"],
-        decoder=m["decoder"],
-        decoder_channels=m["decoder_channels"],
-        decoder_dropout=m.get("decoder_dropout", 0.1),
-        num_classes=m["num_classes"],
-    )
+    arch = m.get("arch", "segformer")
+    if arch == "segformer":
+        return SegFormerSegmentation(
+            encoder=m["encoder"],
+            encoder_channels=m["encoder_channels"],
+            decoder=m["decoder"],
+            decoder_channels=m["decoder_channels"],
+            decoder_dropout=m.get("decoder_dropout", 0.1),
+            num_classes=m["num_classes"],
+        )
+    elif arch == "unet":
+        return smp.Unet(
+            encoder_name="resnet50",
+            encoder_weights=None,
+            activation=None,
+            classes=1
+        )
+    else:  # arch="deeplabv3plus"
+        return smp.DeepLabV3Plus(
+            encoder_name="resnet50",
+            encoder_weights=None,
+            activation=None,
+            classes=1
+        )

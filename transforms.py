@@ -37,8 +37,8 @@ def get_val_transforms(pad_divisor: int = 32) -> A.Compose:
             pad_width_divisor=pad_divisor,
             position="center",
             border_mode=cv2.BORDER_CONSTANT,  # explicit: the default differs between Albumentations versions
-            fill=0,
-            fill_mask=0,
+            value=0,
+            mask_value=0,
         ),
         ToTensorV2(),
     ])

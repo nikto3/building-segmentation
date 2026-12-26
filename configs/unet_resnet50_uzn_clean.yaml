@@ -1,0 +1,29 @@
+model:
+  encoder: resnet50
+  arch: unet
+  decoder: unet
+  num_classes: 1
+  init_weights: outputs/unet_resnet50_segfvg/checkpoints/best.pth
+
+data:
+  dir: $FAST/$USER/UZN
+  images: Tiles
+  masks: UZN_Clean_Masks_TIF
+  train_split: splits/clean/train.txt
+  val_split: splits/clean/val.txt
+  test_split: splits/clean/test.txt
+  img_size: 256
+  pad_divisor: 32
+  num_workers: 4
+
+training:
+  batch_size: 32
+  lr: 1.0e-4
+  epochs: 25
+  optimizer: adam
+  select_best_by: val_loss
+  seed: 42
+  threshold: 0.5
+
+evaluating:
+  center_crop: 2000
